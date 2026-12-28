@@ -1,7 +1,7 @@
 // Run from the plugin directory. Explicit host IDs only. Verify before switching and roll back a failed launch.
 const { DaemonClient } = require("@getpaseo/client/internal/daemon-client"),
   { createHostChannelTransport } = require("@getpaseo/client/internal/hosts");
-const { buildSync } = require("../paseo/node_modules/esbuild"),
+const { buildSync } = require("esbuild"),
   fs = require("node:fs"),
   crypto = require("node:crypto");
 const origin = new DaemonClient({
@@ -13,6 +13,8 @@ const files = [
   "package.json",
   "paseo-plugin.json",
   "OVERVIEW.md",
+  "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
   "index.client.tsx",
   "index.server.ts",
 ];

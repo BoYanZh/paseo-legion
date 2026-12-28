@@ -161,7 +161,7 @@ export function fresh(workspace: string, prev?: State): State {
         wins: 0,
         lessons: [],
       })),
-    codexMode: prev?.codexMode ?? "full-access",
+    codexMode: prev?.codexMode ?? "auto-review",
     mode: prev?.mode ?? "research",
     formation: prev?.formation ?? "relay",
     rules: prev?.rules ?? "不得推送、发布、合并或派生其他 Agent。",

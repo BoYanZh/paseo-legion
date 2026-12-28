@@ -885,3 +885,9 @@ test("member-specific supplemental order never skips review or changes worktree"
   readOnly.phase = "discussion";
   assert.throws(() => orders(readOnly, "a", "write file"), /已批准/);
 });
+test("new squads default to Auto-review and preserve explicit choices", () => {
+  const squad = fresh("default");
+  assert.equal(squad.codexMode, "auto-review");
+  squad.codexMode = "full-access";
+  assert.equal(fresh("existing", squad).codexMode, "full-access");
+});
