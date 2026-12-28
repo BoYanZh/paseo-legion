@@ -1,0 +1,32 @@
+{
+  "name": "legion",
+  "private": true,
+  "version": "0.0.0",
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "index.client.ts",
+    "index.client.tsx",
+    "index.server.ts",
+    "index.server.tsx",
+    "client/",
+    "server/",
+    "shared/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-timeout=15000 campaign.test.cjs strategy.test.cjs isolation.test.cjs transport.test.cjs load.test.cjs ranks.test.cjs map.test.cjs test.cjs native.test.cjs tools.test.cjs watch.test.cjs background.test.cjs quota.test.cjs cost.test.cjs"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.22.4",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/node": "^20.9.0",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-test-renderer": "^19.1.0",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}
