@@ -1,15 +1,18 @@
-import React, { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useNewWorkspace, type PluginClientContext } from "@getpaseo/plugin/client";
-import { Action, useToast } from "@getpaseo/plugin/client/ui";
+import { useToast } from "@getpaseo/plugin/client/ui";
 
-export function Launcher({ client }: { client: PluginClientContext }) {
+// Only this slot receives the current project and worktree settings.
+export type SetupBridge = { open?: () => Promise<void> };
+export function Launcher({ client, bridge }: { client: PluginClientContext; bridge: SetupBridge }) {
   const setup = useNewWorkspace(),
     toast = useToast();
   const pending = useRef(false);
   const attempt = useRef<{ choice: string; key: string; id?: string } | null>(null);
   async function launch() {
     const { project, isolation, baseRef, branch, metadata } = setup;
-    if (!project || pending.current) return;
+    if (!project) throw Error("请先选择项目");
+    if (pending.current) return;
     pending.current = true;
     try {
       const choice = JSON.stringify([
@@ -75,5 +78,11 @@ export function Launcher({ client }: { client: PluginClientContext }) {
       pending.current = false;
     }
   }
-  return <Action title="小队设置" icon="Swords" disabled={!setup.project} onPress={launch} />;
+  useLayoutEffect(() => {
+    bridge.open = launch;
+    return () => {
+      if (bridge.open === launch) delete bridge.open;
+    };
+  });
+  return null;
 }

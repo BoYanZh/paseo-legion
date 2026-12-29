@@ -14,7 +14,7 @@
 新建小队默认使用 Auto-review。原生聊天入口沿用所选权限，复用小队时保留原设置。Full access 会解除沙箱限制。出征前可在「Codex 权限」选择 Default、Auto review 或 Full access。Auto review 会自动审查权限请求，必要时仍可能要求确认。已有会话和旧战役不会自动提权。其他提供商沿用其默认设置。
 
 新版使用 Paseo 原生指挥官聊天。宽屏右侧显示战况，窄屏可切换指挥官和战况。出征前展开「小队」编辑各岗位的模型、主机和工作区，展开「规则与验收」修改预算和验收命令。
-New workspace 选择 desktop，在输入框工具栏从「Legion · Off」切到「Legion · 调查」或开发队形，输入文字后正常发送。首个 Agent 是指挥官，同机小队沿用模型与支持的 Codex 权限。附件仅指挥官可见。跨机器或自定义预算请从上方「小队设置」进入，单独填写任务。
+New workspace 选择 desktop，在输入框工具栏从「Legion · Off」切到「Legion · 调查」或开发队形，输入文字后正常发送。首个 Agent 是指挥官，同机小队沿用模型与支持的 Codex 权限。附件仅指挥官可见。跨机器或自定义预算请从输入框工具栏「Legion → 高级设置」进入，单独填写任务。
 
 支持工具的新对话可说「派军团只读调查这个项目的测试覆盖，预算 3 美元」，再在同一会话查询进度或停止。工具名为 legion_start、legion_status、legion_stop。对话发起的 Codex 小队使用 Auto-review。开发仍需在当前工作区的军团标签确认计划。通知依赖 Paseo 的通知设置。
 

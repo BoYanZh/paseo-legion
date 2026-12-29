@@ -21,7 +21,7 @@ paseo plugin ls legion
 3. Ask a focused question such as “Which tests cover authentication, and what is missing?” Send the message normally.
 4. Follow up with the coordinator. Open the Legion panel to review progress or stop the whole team.
 
-Use **小队设置** to assign specific hosts and workspaces. For coding tasks, review the plan, file ownership and commands before approval. Workers use separate Git worktrees. Review and merge branches yourself.
+Use **Legion → 高级设置** to assign specific hosts and workspaces. For coding tasks, review the plan, file ownership and commands before approval. Workers use separate Git worktrees. Review and merge branches yourself.
 
 ## Permissions, data and costs
 

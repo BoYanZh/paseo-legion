@@ -103,8 +103,15 @@ const options = [
       >
     )[value],
   })),
+  { value: "settings", label: "高级设置", description: "小队与预算" },
 ];
-export function NativeSelector({ launch }: { launch: NativeLaunch }) {
+export function NativeSelector({
+  launch,
+  bridge,
+}: {
+  launch: NativeLaunch;
+  bridge?: import("./launch").SetupBridge;
+}) {
   const composer = useComposer(),
     toast = useToast();
   const selected = ticket.safeParse(composer.agent.metadata[field]).data;
@@ -121,6 +128,10 @@ export function NativeSelector({ launch }: { launch: NativeLaunch }) {
       value={selected?.mode ?? "chat"}
       options={options}
       onValueChange={async ({ value }) => {
+        if (value === "settings") {
+          if (!bridge?.open) throw Error("请先选择主机和项目");
+          return bridge.open();
+        }
         const next =
           value === "chat"
             ? null

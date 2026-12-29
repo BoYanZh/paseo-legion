@@ -47,7 +47,7 @@ function api(host) {
     },
   };
 }
-let launcher;
+let launcher, selector;
 const setup = {
   host: { id: "pc" },
   project: { id: "project", name: "Demo" },
@@ -60,6 +60,7 @@ const created = [],
   opened = [];
 const local = api("PC"),
   sdk = {
+    useComposer: () => ({ context: "new-workspace", agent: { metadata: {} } }),
     useNewWorkspace: () => setup,
     usePaseo: () => local,
     useHosts: () => [{ serverId: "Mac", label: "Mac", status: "online" }],
@@ -73,7 +74,7 @@ const cleanup = mod.default({
     get: () => ({ tabs: [{ id: "legion-tab" }] }),
     subscribe: () => () => {},
   }),
-  addComposerItem: () => {},
+  addComposerItem: (p) => (selector = p),
   addNewWorkspaceItem: (p) => (launcher = p),
   paseo: {
     projects: {
@@ -93,10 +94,19 @@ assert.equal(typeof cleanup, "function");
 async function main() {
   let ui;
   await act(async () => {
-    ui = create(React.createElement(launcher.Component));
+    ui = create(
+      React.createElement(
+        React.Fragment,
+        null,
+        React.createElement(launcher.Component),
+        React.createElement(selector.Component),
+      ),
+    );
   });
-  const launch = ui.root.findByType("Action").props;
-  assert.equal(launch.title, "小队设置");
+  assert.equal(ui.root.findAllByType("Action").length, 0);
+  const menu = ui.root.findByType("Select").props;
+  assert.equal(menu.options.at(-1).label, "高级设置");
+  const launch = { onPress: () => menu.onValueChange({ value: "settings" }) };
   await act(async () => Promise.all([launch.onPress(), launch.onPress()]));
   assert.equal(created.length, 1);
   assert.equal(created[0].source.path, "/demo");

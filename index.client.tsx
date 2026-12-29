@@ -494,11 +494,15 @@ import { Launcher } from "./client/launch";
 export default function contribute(client: PluginClientContext) {
   const scheduler = new CampaignScheduler(client);
   const native = new NativeLaunch(client);
+  const bridge = {};
   client.addComposerItem({
     id: "legion-mode",
-    Component: () => <NativeSelector launch={native} />,
+    Component: () => <NativeSelector launch={native} bridge={bridge} />,
   });
-  client.addNewWorkspaceItem({ id: "legion", Component: () => <Launcher client={client} /> });
+  client.addNewWorkspaceItem({
+    id: "legion",
+    Component: () => <Launcher client={client} bridge={bridge} />,
+  });
   client.addWorkspacePanel({
     id: "legion",
     title: "军团 · Legion",
