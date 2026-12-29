@@ -1,6 +1,5 @@
-import type { PaseoApi, PaseoProviderUsageResult } from "@getpaseo/client";
 import type { State } from "../shared/campaign";
-export function evaluate(s: State, r?: PaseoProviderUsageResult, now = Date.now()) {
+export function evaluate(s: State, r?: LegionSDK.PaseoProviderUsageResult, now = Date.now()) {
   const providers = r?.providers.filter(
     (p) => p.providerId === "codex" && p.status === "available",
   );
@@ -40,9 +39,9 @@ export function evaluate(s: State, r?: PaseoProviderUsageResult, now = Date.now(
 export function guard() {
   const cache = new Map<
     string,
-    { at: number; request: Promise<PaseoProviderUsageResult | undefined> }
+    { at: number; request: Promise<LegionSDK.PaseoProviderUsageResult | undefined> }
   >();
-  return async (s: State, key: string, model: string, api: PaseoApi, save: () => void) => {
+  return async (s: State, key: string, model: string, api: LegionSDK.PaseoApi, save: () => void) => {
     if (!/^codex(\/|$)/.test(model) || (s.reserve5 === "0" && s.reserveWeek === "0")) return;
     let item = cache.get(key);
     if (!item || Date.now() - item.at >= 30000) {

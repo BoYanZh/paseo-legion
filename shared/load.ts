@@ -1,4 +1,3 @@
-import type { PaseoAgentProvider, PaseoApi } from "@getpaseo/client";
 
 export interface HostLoadProbe {
   /** Running agents plus agents with live background work across the whole host. */
@@ -17,7 +16,7 @@ const MAX_AGENT_PAGES = 50;
 const AGENT_PAGE_SIZE = 200;
 
 async function countHostLoad(
-  api: PaseoApi
+  api: LegionSDK.PaseoApi
 ): Promise<ProbeValue<number | null>> {
   let active = 0;
   let cursor: string | undefined;
@@ -73,7 +72,7 @@ function splitModel(
 }
 
 async function checkProviderModel(
-  api: PaseoApi,
+  api: LegionSDK.PaseoApi,
   cwd: string,
   selectedModel: string
 ): Promise<ProbeValue<boolean | null>> {
@@ -108,7 +107,7 @@ async function checkProviderModel(
   }
 
   const models = await api.providers.listModels(
-    parsed.provider as PaseoAgentProvider,
+    parsed.provider as LegionSDK.PaseoAgentProvider,
     { cwd }
   );
   if (models.error) {
@@ -148,7 +147,7 @@ async function checkProviderModel(
 
 /** Probe current host load and the selected model using Paseo's SDK. */
 export async function probe(
-  api: PaseoApi,
+  api: LegionSDK.PaseoApi,
   workspace: string,
   model: string
 ): Promise<HostLoadProbe> {

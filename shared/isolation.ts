@@ -1,5 +1,3 @@
-import type { PaseoApi as PluginPaseoApi } from "@getpaseo/client";
-import type { PaseoWorkspaceHandle } from "@getpaseo/client";
 
 export interface LegionWorktree {
   id: string;
@@ -13,7 +11,7 @@ export interface CreateLegionWorktreeInput {
   operationKey: string;
 }
 
-type WorkspaceApi = Pick<PluginPaseoApi, "workspaces">;
+type WorkspaceApi = Pick<LegionSDK.PaseoApi, "workspaces">;
 
 /** Creates or recovers one operation-owned worktree from a source workspace. */
 export async function createLegionWorktree(
@@ -90,7 +88,7 @@ export interface AcceptanceCommandResult {
 }
 
 type AcceptanceWorkspace = Pick<
-  PaseoWorkspaceHandle,
+  LegionSDK.PaseoWorkspaceHandle,
   "directory" | "terminals"
 >;
 

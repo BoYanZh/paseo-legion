@@ -1,7 +1,6 @@
 import { open, readdir } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { PaseoApi } from "@getpaseo/client";
 import type { State } from "../shared/campaign";
 
 // Only inspect the tail of this exact Codex thread. Never store message contents.
@@ -49,7 +48,7 @@ export async function totals(id: string, created: number) {
 }
 export function localMeter() {
   const last = new Map<string, number>();
-  return async (s: State, api: PaseoApi, save: () => void, force = false) => {
+  return async (s: State, api: LegionSDK.PaseoApi, save: () => void, force = false) => {
     await Promise.all(
       s.sessions.map(async (t) => {
         if (

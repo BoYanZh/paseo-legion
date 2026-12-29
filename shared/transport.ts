@@ -1,4 +1,3 @@
-import type { PaseoApi, PaseoWorkspace } from "@getpaseo/client";
 import { usageSchema, type UsageSnapshot } from "./cost";
 
 export type AgentTurnStatus = "running" | "idle" | "error" | "permission" | "closed" | "missing";
@@ -15,7 +14,7 @@ export interface CompletedTurn {
 
 export interface ProjectHost {
   serverId: string;
-  api: PaseoApi;
+  api: LegionSDK.PaseoApi;
 }
 
 export interface ProjectWorkspace {
@@ -26,7 +25,7 @@ export interface ProjectWorkspace {
 export interface ProjectWorkspaceMatch {
   projectKey: string;
   branch: string | null;
-  workspaceKind: PaseoWorkspace["workspaceKind"];
+  workspaceKind: LegionSDK.PaseoWorkspace["workspaceKind"];
 }
 
 export interface IdleAgentInput {
@@ -51,7 +50,7 @@ type TimelineEntry = {
 
 /** Create a persistent session without starting a provider turn. */
 export async function createIdleAgent(
-  api: PaseoApi,
+  api: LegionSDK.PaseoApi,
   workspaceId: string,
   input: IdleAgentInput,
 ): Promise<string> {
@@ -73,7 +72,7 @@ export async function createIdleAgent(
 
 /** Send once using a stable message id so retries are deduplicated by Paseo. */
 export async function sendOnce(
-  api: PaseoApi,
+  api: LegionSDK.PaseoApi,
   agentId: string,
   text: string,
   messageId: string,
@@ -127,7 +126,7 @@ function assistantForRequest(entries: readonly TimelineEntry[], requestIndex: nu
  * and the assistant response must share the matching request's turn when known.
  */
 export async function readCompletedTurn(
-  api: PaseoApi,
+  api: LegionSDK.PaseoApi,
   agentId: string,
   requestedMessageId?: string,
   detectIdle = false,
@@ -233,7 +232,7 @@ export async function readCompletedTurn(
   };
 }
 
-function checkoutCategory(kind: PaseoWorkspace["workspaceKind"]): "worktree" | "checkout" | null {
+function checkoutCategory(kind: LegionSDK.PaseoWorkspace["workspaceKind"]): "worktree" | "checkout" | null {
   if (kind === "worktree") return "worktree";
   if (kind === "checkout" || kind === "local_checkout") return "checkout";
   return null;

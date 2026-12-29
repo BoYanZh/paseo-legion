@@ -4,15 +4,14 @@ Run a small team of agents across connected Paseo hosts. A coordinator collects 
 
 ## Install
 
-Use Node.js 22, npm and the Paseo CLI on the machine running your daemon. Tested with Paseo 0.22.4. Paseo plugins run with the privileges of the daemon user. Review the code before installing.
+Use the Paseo CLI on the machine running your daemon. Tested with Paseo 0.22.4. Paseo plugins run with the privileges of the daemon user. Review the code before installing.
 
 ```sh
-git clone https://github.com/BoYanZh/paseo-legion.git
-cd paseo-legion
-npm ci
-paseo plugin install .
+paseo plugin install https://github.com/BoYanZh/paseo-legion.git --ref main
 paseo plugin ls legion
 ```
+
+To update a GitHub installation, run `paseo plugin update legion --ref main` on each daemon host. Reloading alone does not fetch changes.
 
 ## Try a read-only investigation
 
@@ -32,7 +31,7 @@ Use **Legion → 高级设置** to assign specific hosts and workspaces. For cod
 
 ## Development
 
-Run `npm run typecheck` and `npm test`. After local changes, run `paseo plugin reload legion`. The optional `deploy.cjs` helper updates existing managed installations only. It depends on internal Paseo APIs.
+For local development only, clone this repository and run `npm ci` with Node.js 22. Run `npm run typecheck` and `npm test`. After local changes, run `paseo plugin reload legion`. The legacy `deploy.cjs` helper is for directory installs only. Use GitHub installs for deployment.
 
 ## License and credits
 

@@ -1,5 +1,4 @@
 import { candidates, choose } from "./placement";
-import type { PaseoApi } from "@getpaseo/client";
 import { createIdleAgent, sendOnce, readCompletedTurn } from "./transport";
 import { createLegionWorktree, runAcceptanceCommand } from "./isolation";
 import { estimateTurnCostUsd } from "./cost";
@@ -21,7 +20,7 @@ import {
 } from "../shared/campaign";
 
 export type Network = {
-  api: (server: string) => PaseoApi;
+  api: (server: string) => LegionSDK.PaseoApi;
   online: string[];
   workspace: string;
   beforeDispatch?: (server: string, model: string) => Promise<void>;

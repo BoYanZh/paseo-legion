@@ -1,10 +1,9 @@
 import { defineAgentTool, type PluginServerContext } from "@getpaseo/plugin/server";
-import type { PaseoApi } from "@getpaseo/client";
 import { z } from "zod";
 import { begin, fresh, type State } from "../shared/campaign";
 
 export interface LegionToolApi {
-  start(state: State, requester: string, paseo: PaseoApi): Promise<string>;
+  start(state: State, requester: string, paseo: LegionSDK.PaseoApi): Promise<string>;
   status(id: string, requester: string): Promise<State>;
   stop(id: string, requester: string): Promise<void>;
 }
@@ -75,7 +74,7 @@ export function registerTools(server: PluginServerContext, api: LegionToolApi) {
             text: `The requested host ${item.server} is not an enabled online Paseo host.`,
             isError: true,
           };
-        let remote: PaseoApi | undefined;
+        let remote: LegionSDK.PaseoApi | undefined;
         const hostLabel = local ? directory.self.label : (host?.label ?? item.server);
         try {
           remote = local ? paseo : await paseo.hosts.client(item.server);

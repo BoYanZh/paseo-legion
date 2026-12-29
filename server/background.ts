@@ -24,7 +24,7 @@ export function background(
   root = join(process.env.PASEO_HOME || join(homedir(), ".paseo"), "legion-runs"),
 ) {
   mkdirSync(root, { recursive: true, mode: 0o700 });
-  let local: import("@getpaseo/client").PaseoApi;
+  let local: LegionSDK.PaseoApi;
   const bind = (api: typeof local) => {
     if (api) local = api;
   };
